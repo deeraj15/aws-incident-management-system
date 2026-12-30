@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Try Relay, a browser demo of IT incident reporting, priority assignment and ticket resolution.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay · IT Service Desk</title>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./style.css">
+<script src="./demo.js" defer></script>
+<script src="./app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><img src="./mark.svg" alt="" width="35" height="35">Relay</div>
+  <nav aria-label="Main">
+    <button id="queue" aria-current="page"><i data-icon="ticket"></i>Tickets</button>
+    <button id="activity"><i data-icon="pulse"></i>Activity</button>
+  </nav>
+  <div class="local">Browser demo</div>
+  <span class="avatar staff" title="Service desk">SD</span>
+</div></header>
+<main class="wrap">
+  <div class="title"><h1 id="heading">Incident queue</h1>
+    <button class="primary" id="new"><i data-icon="plus"></i>New ticket</button>
+  </div>
+  <div id="error" role="alert" hidden></div>
+  <section id="desk" aria-label="Tickets">
+    <div id="summary" aria-label="Filter by status"></div>
+    <div class="panel">
+      <div class="toolbar">
+        <label class="search"><i data-icon="search"></i><input type="search" id="search" placeholder="Search tickets..." aria-label="Search tickets"></label>
+        <label class="select"><i data-icon="filter"></i><select aria-label="Priority" id="priority">
+          <option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option>
+        </select><i data-icon="down"></i></label>
+        <label class="select"><i data-icon="sort"></i><select aria-label="Sort by" id="sort">
+          <option>Newest first</option><option>Oldest first</option><option>Highest priority</option><option>Last updated</option>
+        </select><i data-icon="down"></i></label>
+        <button id="refresh" class="square" aria-label="Refresh tickets" title="Refresh tickets"><i data-icon="refresh"></i></button>
+      </div>
+      <table aria-label="Incident queue">
+        <thead><tr><th>Ticket</th><th>Requester</th><th>Priority</th><th>Status</th><th>Created</th><th aria-label="Details"></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" hidden><h2>No matching tickets</h2><button id="reset" class="link">Clear filters</button></div>
+      <div class="foot"><span id="range"></span><div class="pager"><button id="prev" class="square" aria-label="Previous page"><i data-icon="left"></i></button>
+      <span id="page"></span><button id="next" class="square" aria-label="Next page"><i data-icon="right"></i></button></div></div>
+    </div>
+  </section>
+  <section class="panel" id="events" aria-label="Ticket activity" hidden></section>
+<footer class="demo-footer">
+  <span>Sample data. Changes stay in this tab.</span>
+  <a href="https://github.com/deeraj15/aws-incident-management-system" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a>
+</footer>
+</main>
+<dialog id="create" aria-labelledby="formTitle">
+  <div class="dialoghead"><h2 id="formTitle">New ticket</h2><button class="square close" aria-label="Close"><i data-icon="close"></i></button></div>
+  <form id="form">
+    <label>Requester name<input name="requester" required maxlength="60" placeholder="e.g. Sam Roy" autocomplete="off"></label>
+    <label>Subject<input name="subject" required maxlength="100" placeholder="What went wrong?"></label>
+    <div class="pair">
+      <label>Category<select name="category"><option>Hardware</option><option>Software</option><option>Network</option><option>Access</option><option>Security</option><option>Other</option></select></label>
+      <label>Impact<select name="impact"><option>One person</option><option>Several people</option><option>Entire company</option></select></label>
+    </div>
+    <label>Description<textarea required name="description" maxlength="1000" rows="4" placeholder="Include the symptoms and any steps you tried."></textarea></label>
+    <small>Use fictional details. Tickets stay in this tab and no email is sent.</small>
+    <p class="warning" role="alert"></p>
+    <div class="actions"><button type="button" class="secondary close">Cancel</button><button class="primary" type="submit">Create ticket</button></div>
+  </form>
+</dialog>
+<dialog id="detail" aria-labelledby="subject">
+  <div class="dialoghead"><strong id="number"></strong><button class="square close" aria-label="Close"><i data-icon="close"></i></button></div>
+  <div id="information"></div>
+  <form id="update">
+    <label>Ticket status<select name="status"><option>Open</option><option>In progress</option><option>Resolved</option></select></label>
+    <p class="warning" role="alert"></p>
+    <div class="actions"><button class="secondary close" type="button">Cancel</button><button class="primary" type="submit">Save status</button></div>
+  </form>
+</dialog>
+<div class="toast" role="status" hidden></div>
+</body></html>
