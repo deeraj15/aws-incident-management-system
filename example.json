@@ -1,0 +1,8 @@
+{
+  "action": "create",
+  "requester": "Sam Roy",
+  "subject": "Wi-Fi unavailable in meeting rooms",
+  "category": "Network",
+  "impact": "Several people",
+  "description": "Five people cannot connect in either meeting room. The wired network still works."
+}

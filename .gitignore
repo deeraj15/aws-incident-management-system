@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*.db*
+*.sqlite*
+*.log*
+.env*
+.venv/
+.aws/
+.aws-sam/
+.work/
+*.zip
+AGENTS.md
+GEMINI.md
+Connect AWS.cmd
+docs/Relay-Project-Guide.docx
+*.pem
+*.key
+*.pfx
+*.p12
+credentials

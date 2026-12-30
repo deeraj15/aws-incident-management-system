@@ -1,0 +1,58 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Optional private backend for Relay. No public endpoints.
+Parameters:
+  SupportEmail:
+    Type: String
+    Default: ''
+    NoEcho: true
+    Description: Optional support address for a future confirmed SNS email subscription.
+Conditions:
+  UseEmail: !Not [!Equals [!Ref SupportEmail, '']]
+Resources:
+  Tickets:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - {AttributeName: id, AttributeType: S}
+      KeySchema:
+        - {AttributeName: id, KeyType: HASH}
+      BillingMode: PROVISIONED
+      ProvisionedThroughput: {ReadCapacityUnits: 1, WriteCapacityUnits: 1}
+  Alerts:
+    Type: AWS::SNS::Topic
+  SupportSubscription:
+    Type: AWS::SNS::Subscription
+    Condition: UseEmail
+    Properties:
+      Endpoint: !Ref SupportEmail
+      Protocol: email
+      TopicArn: !Ref Alerts
+  Desk:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: cloud.handler
+      Runtime: python3.13
+      Timeout: 10
+      MemorySize: 128
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref Tickets
+          TOPIC_ARN: !Ref Alerts
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:PutItem, dynamodb:GetItem, dynamodb:Scan]
+              Resource: !GetAtt Tickets.Arn
+            - Effect: Allow
+              Action: sns:Publish
+              Resource: !Ref Alerts
+  DeskLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${Desk}'
+      RetentionInDays: 7
+Outputs:
+  FunctionName:
+    Value: !Ref Desk
