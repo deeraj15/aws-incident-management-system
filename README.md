@@ -6,6 +6,8 @@ Relay is a service desk for reporting IT problems and tracking them through reso
 
 **Try it without signing in.** GitHub Pages runs the interactive demo in your browser. It starts with ten fictional tickets and keeps changes in the current tab. Use sample data only. The demo sends no email and makes no requests to AWS.
 
+**Prefer an offline demo?** [Download the browser version](https://github.com/deeraj15/aws-incident-management-system/archive/refs/heads/gh-pages.zip), extract the ZIP and open `index.html` in Chrome. No installation is required.
+
 [![Relay desktop queue showing priority, status, requester and time for IT incidents](docs/demo.png)](https://deeraj15.github.io/aws-incident-management-system/)
 
 ## Try a sample incident
