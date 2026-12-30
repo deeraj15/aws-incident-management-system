@@ -1,14 +1,14 @@
 # Relay — IT incident management and monitoring
 
-[**Open the live demo**](https://deeraj15.github.io/aws-incident-management-system/) · [Try a sample incident](#try-a-sample-incident) · [Run with Python](#run-with-python) · [Explore the AWS design](#aws-design)
+[**Download the browser demo**](https://github.com/deeraj15/aws-incident-management-system/archive/refs/heads/gh-pages.zip) · [Try a sample incident](#try-a-sample-incident) · [Run with Python](#run-with-python) · [Explore the AWS design](#aws-design)
 
 Relay is a service desk for reporting IT problems and tracking them through resolution. A support engineer can prioritize a company-wide outage over a single laptop problem, review the status history and check what an alert would tell the support team.
 
-**Try it without signing in.** GitHub Pages runs the interactive demo in your browser. It starts with ten fictional tickets and keeps changes in the current tab. Use sample data only. The demo sends no email and makes no requests to AWS.
+**Try it without signing in.** [Download the demo ZIP](https://github.com/deeraj15/aws-incident-management-system/archive/refs/heads/gh-pages.zip), extract it and open `index.html` in Chrome. No installation is required. The demo starts with ten fictional tickets and keeps changes in the current tab. Use sample data only. The demo sends no email and makes no requests to AWS.
 
-**Prefer an offline demo?** [Download the browser version](https://github.com/deeraj15/aws-incident-management-system/archive/refs/heads/gh-pages.zip), extract the ZIP and open `index.html` in Chrome. No installation is required.
+**Online access.** [Open the GitHub Pages version](https://deeraj15.github.io/aws-incident-management-system/) once the [Pages deployment](https://github.com/deeraj15/aws-incident-management-system/actions?query=branch%3Agh-pages) succeeds. The ZIP works independently of the deployment.
 
-[![Relay desktop queue showing priority, status, requester and time for IT incidents](docs/demo.png)](https://deeraj15.github.io/aws-incident-management-system/)
+![Relay desktop queue showing priority, status, requester and time for IT incidents](docs/demo.png)
 
 ## Try a sample incident
 
